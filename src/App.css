@@ -77,12 +77,14 @@ h4 {
 
 input[type="text"] {
     width: 200px;
+    box-sizing: border-box;
 }
 
 .inputArea {
     display: flex;
-    gap: 5px;
+    gap: 10px;
     align-items: end;
+    padding: 10px 0px;
 }
 
 main {
