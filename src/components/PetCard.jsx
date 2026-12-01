@@ -1,19 +1,39 @@
 "use strict";
 
 function PetCard(props) {
+
+    let petIcon = "";
+
+    if (props.djur === "Hund") {
+        petIcon = "dog.png";
+    } else if (props.djur === "Katt") {
+        petIcon = "cat.png";
+    } else if (props.djur === "Kanin") {
+        petIcon = "rabbit.png";
+    } else if (props.djur === "Fågel") {
+        petIcon = "bird.png";
+    }
+
+
     return (
         <div className="petCard">
-            <div className="DivFlex">
-                <p>Namn: {props.namn}</p>
+            <div className="petCardHeader">
+                <img
+                    src={import.meta.env.BASE_URL + "images/" + petIcon}
+                    alt={props.djur}
+                    className="petIcon"
+                />
+                <h3>{props.namn} ({props.djur})</h3>
             </div>
 
-            <div className="DivFlex">
+            <div className="petCardInfo">
                 <p>Ålder: {props.ålder}</p>
-                <p>Djur: {props.djur}</p>
                 <p>Ras: {props.ras}</p>
             </div>
 
-            <p>Anledning till besök: {props.problem}</p>
+            <div className="petVisit">
+                <p>Anledning till besök: {props.problem}</p>
+            </div>
 
             <div className="petCardButtonDiv">
                 <button className="petCardButton deleteButton"

@@ -99,57 +99,68 @@ function PetForm(props) {
                 <h2>Lägg till ett djur</h2>
             </div>
 
-            <div className="inputArea">
-                <label htmlFor="name">Djurets namn </label>
-                <input type="text" id="name"
-                    value={name}
-                    onChange={function (event) {
-                        setName(event.target.value);
-                    }} />
-            </div>
+            <div id="petFormWrapper">
 
-            <div className="inputArea">
-                <label htmlFor="age">Ålder </label>
-                <input type="number" id="age"
-                    value={age}
-                    onChange={function (event) {
-                        setAge(event.target.value);
-                    }}
-                />
-            </div>
+                <div>
+                    <div className="inputArea">
+                        <label htmlFor="name">Djurets namn </label>
+                        <input type="text" id="name"
+                            value={name}
+                            onChange={function (event) {
+                                setName(event.target.value);
+                            }} />
+                    </div>
 
-            <div className="DivFlex">
-                <div className="inputArea">
-                    <label htmlFor="petType">Djurtyp:  </label>
-
-                    <select id="petType" value={animal} onChange={handleChange}>
-                        <option value="Hund">Hund</option>
-                        <option value="Katt">Katt</option>
-                        <option value="Kanin">Kanin</option>
-                        <option value="Fågel">Fågel</option>
-                    </select>
+                    <div className="inputArea">
+                        <label htmlFor="age">Ålder </label>
+                        <input type="number" id="age"
+                            value={age}
+                            onChange={function (event) {
+                                setAge(event.target.value);
+                            }}
+                        />
+                    </div>
                 </div>
+
+                <div>
+
+                    <div className="DivFlex">
+                        <div className="inputArea">
+                            <label htmlFor="petType">Djurtyp:  </label>
+
+                            <select id="petType" value={animal} onChange={handleChange}>
+                                <option value="Hund">Hund</option>
+                                <option value="Katt">Katt</option>
+                                <option value="Kanin">Kanin</option>
+                                <option value="Fågel">Fågel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="inputArea">
+                        <label htmlFor="breed">Ras: </label>
+                        <input type="text" id="breed"
+                            value={breed}
+                            onChange={function (event) {
+                                setBreed(event.target.value);
+                            }}
+                        />
+                    </div>
+                </div>
+
+                <div className="inputArea">
+                    <label htmlFor="visit">Anledning för besök: </label>
+                    <input type="text" id="visit"
+                        value={visit}
+                        onChange={function (event) {
+                            setVisit(event.target.value);
+                        }}
+                    />
+                </div>
+
             </div>
 
-            <div className="inputArea">
-                <label htmlFor="breed">Ras: </label>
-                <input type="text" id="breed"
-                    value={breed}
-                    onChange={function (event) {
-                        setBreed(event.target.value);
-                    }}
-                />
-            </div>
 
-            <div className="inputArea">
-                <label htmlFor="visit">Anledning för besök: </label>
-                <input type="text" id="visit"
-                    value={visit}
-                    onChange={function (event) {
-                        setVisit(event.target.value);
-                    }}
-                />
-            </div>
 
             <div className="formButtons">
                 {props.selectedPet === null &&
