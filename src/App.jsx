@@ -22,6 +22,23 @@ function App() {
     setPetList(updatedList);
   }
 
+  // add new pet to list
+  function addPet(newPet) {
+    let highestId = 0;
+
+    for (let i = 0; i < petList.length; i++) {
+      if (petList[i].id > highestId) {
+        highestId = petList[i].id;
+      }
+    }
+
+    newPet.id = highestId + 1;
+    setPetList([...petList, newPet])
+  }
+
+
+
+
   return (
     <div>
       <Header />
@@ -30,7 +47,7 @@ function App() {
         <h2>Dagens patienter</h2>
         <button id="addPetButton">+ Lägg till djur</button>
 
-        <PetForm />
+        <PetForm addPet={addPet} />
 
         <div className="petListDiv">
           {petList.map(function (pet) {

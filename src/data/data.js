@@ -4,7 +4,7 @@
 
 const pets = [
     {
-        "id": 12,
+        "id": 1,
         "namn": "Stella",
         "ålder": 3,
         "djur": "Hund",
@@ -12,7 +12,7 @@ const pets = [
         "problem": "Operera bort tumör"
     },
     {
-        "id": 9,
+        "id": 2,
         "namn": "Hamlet",
         "ålder": 4,
         "djur": "Fågel",
@@ -20,7 +20,7 @@ const pets = [
         "problem": "Näbb- och kloslipning"
     },
     {
-        "id": 22,
+        "id": 3,
         "namn": "Donna",
         "ålder": 5,
         "djur": "Hund",
@@ -28,7 +28,7 @@ const pets = [
         "problem": "Ta bort tandsten"
     },
     {
-        "id": 8,
+        "id": 4,
         "namn": "Fabian",
         "ålder": 15,
         "djur": "Katt",
@@ -36,7 +36,7 @@ const pets = [
         "problem": "Hälsokontroll"
     },
     {
-        "id": 83,
+        "id": 5,
         "namn": "Teddy",
         "ålder": 3,
         "djur": "Kanin",
@@ -44,7 +44,7 @@ const pets = [
         "problem": "Kastrering"
     },
     {
-        "id": 30,
+        "id": 6,
         "namn": "Hidla",
         "ålder": 2,
         "djur": "Katt",
@@ -52,7 +52,7 @@ const pets = [
         "problem": "Ultraljud"
     },
     {
-        "id": 51,
+        "id": 7,
         "namn": "Smulan",
         "ålder": 11,
         "djur": "Kanin",
@@ -60,7 +60,7 @@ const pets = [
         "problem": "Tandkontroll"
     },
     {
-        "id": 14,
+        "id": 8,
         "namn": "Lilly",
         "ålder": 5,
         "djur": "Kanin",

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-function PetForm() {
+function PetForm(props) {
 
     const [animal, setAnimal] = useState("Hund");
     const [name, setName] = useState("");
@@ -14,8 +14,38 @@ function PetForm() {
         setAnimal(event.target.value);
     }
 
+
+    function validateForm() {
+        if (name.trim() === "") {
+            alert("Du måste ange ett namn.");
+            return false;
+        }
+
+        if (age === "" || Number(age) < 0) {
+            alert("Du måste ange en giltig ålder.")
+            return false;
+        }
+
+        if (breed.trim() === "") {
+            alert("Du måste ange en ras.");
+            return false;
+        }
+
+        if (visit.trim() === "") {
+            alert("Du måste ange en anledning för ditt besök.");
+            return false;
+        }
+
+        return true;
+    }
+
+
     function handleSubmit(event) {
         event.preventDefault();
+
+        if (validateForm() === false) {
+            return;
+        }
 
         const newPet = {
             namn: name,
@@ -25,8 +55,19 @@ function PetForm() {
             problem: visit
         };
 
-        console.log(newPet);
+        props.addPet(newPet);
+        resetForm();
     }
+
+    function resetForm() {
+        setName("");
+        setAge("");
+        setAnimal("Hund");
+        setBreed("");
+        setVisit("");
+    }
+
+
 
     return (
         <form onSubmit={handleSubmit}>
