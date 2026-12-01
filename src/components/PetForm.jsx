@@ -1,15 +1,31 @@
 "use strict";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function PetForm(props) {
 
+    // useState
     const [animal, setAnimal] = useState("Hund");
     const [name, setName] = useState("");
     const [age, setAge] = useState("");
     const [breed, setBreed] = useState("");
     const [visit, setVisit] = useState("");
 
+
+    useEffect(function () {
+
+        if (props.selectedPet !== null) {
+            setName(props.selectedPet.namn);
+            setAge(props.selectedPet.ålder);
+            setAnimal(props.selectedPet.djur);
+            setBreed(props.selectedPet.ras);
+            setVisit(props.selectedPet.problem);
+        }
+
+    }, [props.selectedPet]);
+
+
+    // Functions
     function handleChange(event) {
         setAnimal(event.target.value);
     }
@@ -55,7 +71,13 @@ function PetForm(props) {
             problem: visit
         };
 
-        props.addPet(newPet);
+        if (props.selectedPet !== null) {
+            newPet.id = props.selectedPet.id;
+            props.updatePet(newPet);
+        } else {
+            props.addPet(newPet);
+        }
+
         resetForm();
     }
 
@@ -65,6 +87,8 @@ function PetForm(props) {
         setAnimal("Hund");
         setBreed("");
         setVisit("");
+
+        props.cancelEditMode();
     }
 
 
@@ -128,16 +152,24 @@ function PetForm(props) {
             </div>
 
             <div className="formButtons">
-                <button type="submit" id="addPetToList">
-                    Lägg till djur
-                </button>
+                {props.selectedPet === null &&
+                    <button type="submit" id="addPetToList">
+                        Lägg till djur
+                    </button>
+                }
 
-                <button type="submit" id="savePetChanges">
-                    Spara ändringar
-                </button>
+                {props.selectedPet !== null &&
+                    <button type="submit" id="savePetChanges">
+                        Spara ändringar
+                    </button>
+                }
 
-                <button type="button" id="cancelPetForm">
-                    Avbryt
+                <button
+                    type="button"
+                    id="cancelPetForm"
+                    onClick={resetForm}
+                >
+                    Rensa formulär
                 </button>
             </div>
         </form>

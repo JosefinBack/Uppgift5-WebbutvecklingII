@@ -16,16 +16,21 @@ function PetCard(props) {
             <p>Anledning till besök: {props.problem}</p>
 
             <div className="petCardButtonDiv">
-                <button className="petCardButton deleteButton" onClick={function () {
-                    if (confirm("Är du säker på att du vill radera " + props.namn + "?")) {
-                        props.deletePet(props.id);
-                    }
+                <button className="petCardButton deleteButton"
+                    onClick={function () {
+                        if (confirm("Är du säker på att du vill radera " + props.namn + "?")) {
+                            props.deletePet(props.id);
+                        }
 
-                }}>
+                    }}>
                     Radera
                 </button>
 
-                <button className="petCardButton editButton">
+                <button className="petCardButton editButton"
+                    onClick={function () {
+                        props.editPet(props.id);
+                    }}
+                >
                     Redigera
                 </button>
             </div>

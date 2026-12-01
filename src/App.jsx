@@ -11,7 +11,9 @@ import PetForm from './components/PetForm.jsx';
 
 function App() {
 
+  // useStates
   const [petList, setPetList] = useState(pets);
+  const [selectedPet, setSelectedPet] = useState(null);
 
   // delete a pet from the list
   function deletePet(id) {
@@ -36,6 +38,33 @@ function App() {
     setPetList([...petList, newPet])
   }
 
+  // edit pet (fills the form with right infomation)
+  function editPet(id) {
+    const petToEdit = petList.find(function (pet) {
+      return pet.id === id;
+    });
+
+    setSelectedPet(petToEdit);
+  }
+
+
+  function updatePet(updatedPet) {
+
+    const updatedList = petList.map(function (pet) {
+      if (pet.id === updatedPet.id) {
+        return updatedPet;
+      } else {
+        return pet;
+      }
+    });
+
+    setPetList(updatedList);
+  }
+
+
+  function cancelEditMode() {
+    setSelectedPet(null);
+  }
 
 
 
@@ -45,9 +74,13 @@ function App() {
 
       <main>
         <h2>Dagens patienter</h2>
-        <button id="addPetButton">+ Lägg till djur</button>
 
-        <PetForm addPet={addPet} />
+        <PetForm
+          addPet={addPet}
+          selectedPet={selectedPet}
+          updatePet={updatePet}
+          cancelEditMode={cancelEditMode}
+        />
 
         <div className="petListDiv">
           {petList.map(function (pet) {
@@ -61,6 +94,7 @@ function App() {
                 ras={pet.ras}
                 problem={pet.problem}
                 deletePet={deletePet}
+                editPet={editPet}
               />
             );
           })}
