@@ -1,7 +1,6 @@
-//Databas över djur
 "use strict";
 
-
+//Databas över djur
 const pets = [
     {
         "id": 1,
@@ -45,7 +44,7 @@ const pets = [
     },
     {
         "id": 6,
-        "namn": "Hidla",
+        "namn": "Hilda",
         "ålder": 2,
         "djur": "Katt",
         "ras": "Vet ej",

@@ -20,6 +20,12 @@ function PetForm(props) {
             setAnimal(props.selectedPet.djur);
             setBreed(props.selectedPet.ras);
             setVisit(props.selectedPet.problem);
+        } else {
+            setName("");
+            setAge("");
+            setAnimal("Hund");
+            setBreed("");
+            setVisit("");
         }
 
     }, [props.selectedPet]);
@@ -92,16 +98,14 @@ function PetForm(props) {
     }
 
 
-
     return (
         <form onSubmit={handleSubmit}>
-            <div className="petFormDiv">
-                <h2>Lägg till ett djur</h2>
+
+            <div id="formHeader">
+                <h3>Lägg till eller redigera ett djur</h3>
             </div>
-
-            <div id="petFormWrapper">
-
-                <div>
+            <div id="formWrapper">
+                <div className="formTopRow">
                     <div className="inputArea">
                         <label htmlFor="name">Djurets namn </label>
                         <input type="text" id="name"
@@ -120,11 +124,8 @@ function PetForm(props) {
                             }}
                         />
                     </div>
-                </div>
 
-                <div>
-
-                    <div className="DivFlex">
+                    <div>
                         <div className="inputArea">
                             <label htmlFor="petType">Djurtyp:  </label>
 
@@ -146,42 +147,39 @@ function PetForm(props) {
                             }}
                         />
                     </div>
+
                 </div>
 
-                <div className="inputArea">
-                    <label htmlFor="visit">Anledning för besök: </label>
-                    <input type="text" id="visit"
-                        value={visit}
-                        onChange={function (event) {
-                            setVisit(event.target.value);
-                        }}
-                    />
+                <div className="formBottomRow">
+                    <div className="inputArea">
+                        <label htmlFor="visit">Anledning för besök: </label>
+                        <input type="text" id="visit"
+                            value={visit}
+                            onChange={function (event) {
+                                setVisit(event.target.value);
+                            }}
+                        />
+                    </div>
+
+                    <div className="buttonsOnPageDiv">
+                        {props.selectedPet === null &&
+                            <button type="submit" id="addPetToList" className="buttonsOnPage">
+                                Lägg till djur
+                            </button>
+                        }
+
+                        {props.selectedPet !== null &&
+                            <button type="submit" id="savePetChanges" className="buttonsOnPage">
+                                Spara ändringar
+                            </button>
+                        }
+
+                        <button type="button" id="cancelPetForm" className="buttonsOnPage" onClick={resetForm}
+                        >
+                            Rensa formulär
+                        </button>
+                    </div>
                 </div>
-
-            </div>
-
-
-
-            <div className="formButtons">
-                {props.selectedPet === null &&
-                    <button type="submit" id="addPetToList">
-                        Lägg till djur
-                    </button>
-                }
-
-                {props.selectedPet !== null &&
-                    <button type="submit" id="savePetChanges">
-                        Spara ändringar
-                    </button>
-                }
-
-                <button
-                    type="button"
-                    id="cancelPetForm"
-                    onClick={resetForm}
-                >
-                    Rensa formulär
-                </button>
             </div>
         </form>
     );

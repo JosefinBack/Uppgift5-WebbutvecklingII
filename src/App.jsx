@@ -22,6 +22,10 @@ function App() {
     });
 
     setPetList(updatedList);
+
+    if (selectedPet !== null && selectedPet.id === id) {
+      cancelEditMode();
+    }
   }
 
   // add new pet to list
@@ -49,7 +53,6 @@ function App() {
 
 
   function updatePet(updatedPet) {
-
     const updatedList = petList.map(function (pet) {
       if (pet.id === updatedPet.id) {
         return updatedPet;
@@ -73,8 +76,6 @@ function App() {
       <Header />
 
       <main>
-        <h2>Dagens patienter</h2>
-
         <PetForm
           addPet={addPet}
           selectedPet={selectedPet}
@@ -82,6 +83,7 @@ function App() {
           cancelEditMode={cancelEditMode}
         />
 
+        <h2>Dagens patienter ({petList.length})</h2>
         <div className="petListDiv">
           {petList.map(function (pet) {
             return (

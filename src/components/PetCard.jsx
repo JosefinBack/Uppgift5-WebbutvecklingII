@@ -23,11 +23,12 @@ function PetCard(props) {
                     alt={props.djur}
                     className="petIcon"
                 />
-                <h3>{props.namn} ({props.djur})</h3>
+                <h3>Namn: {props.namn}</h3>
             </div>
 
             <div className="petCardInfo">
                 <p>Ålder: {props.ålder}</p>
+                <p>Djur: {props.djur}</p>
                 <p>Ras: {props.ras}</p>
             </div>
 
@@ -35,8 +36,8 @@ function PetCard(props) {
                 <p>Anledning till besök: {props.problem}</p>
             </div>
 
-            <div className="petCardButtonDiv">
-                <button className="petCardButton deleteButton"
+            <div className="buttonsOnPageDiv">
+                <button className="buttonsOnPage deleteButton"
                     onClick={function () {
                         if (confirm("Är du säker på att du vill radera " + props.namn + "?")) {
                             props.deletePet(props.id);
@@ -46,7 +47,7 @@ function PetCard(props) {
                     Radera
                 </button>
 
-                <button className="petCardButton editButton"
+                <button className="buttonsOnPage editButton"
                     onClick={function () {
                         props.editPet(props.id);
                     }}
